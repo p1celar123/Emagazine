@@ -1,0 +1,26 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="ant-design:trophy-filled" filter="url(#filter0_n_0_17)">
+<path id="Vector" d="M169.531 31.25H151.562V23.4375C151.562 22.5781 150.859 21.875 150 21.875H50C49.1406 21.875 48.4375 22.5781 48.4375 23.4375V31.25H30.4688C28.1895 31.25 26.0037 32.1554 24.3921 33.7671C22.7804 35.3787 21.875 37.5645 21.875 39.8438V68.75C21.875 84.707 33.5938 97.9688 48.8672 100.391C51.875 123.086 70.1172 140.977 92.9688 143.457V164.004H54.6875C51.2305 164.004 48.4375 166.797 48.4375 170.254V176.562C48.4375 177.422 49.1406 178.125 50 178.125H150C150.859 178.125 151.562 177.422 151.562 176.562V170.254C151.562 166.797 148.77 164.004 145.312 164.004H107.031V143.457C129.883 140.977 148.125 123.086 151.133 100.391C166.406 97.9688 178.125 84.707 178.125 68.75V39.8438C178.125 37.5645 177.22 35.3787 175.608 33.7671C173.996 32.1554 171.81 31.25 169.531 31.25ZM48.4375 85.8594C41.1914 83.5352 35.9375 76.7383 35.9375 68.75V45.3125H48.4375V85.8594ZM164.062 68.75C164.062 76.7578 158.809 83.5547 151.562 85.8594V45.3125H164.062V68.75Z" fill="#EAB400"/>
+</g>
+<defs>
+<filter id="filter0_n_0_17" x="0" y="0" width="200" height="200" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="2 2" stitchTiles="stitch" numOctaves="3" result="noise" seed="982" />
+<feComponentTransfer in="noise" result="coloredNoise1">
+<feFuncR type="linear" slope="2" intercept="-0.5" />
+<feFuncG type="linear" slope="2" intercept="-0.5" />
+<feFuncB type="linear" slope="2" intercept="-0.5" />
+<feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feComponentTransfer in="noise1Clipped" result="color1">
+<feFuncA type="table" tableValues="0 0.25" />
+</feComponentTransfer>
+<feMerge result="effect1_noise_0_17">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+</defs>
+</svg>

@@ -1,0 +1,26 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="85" height="85" viewBox="0 0 85 85" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="famicons:podium" filter="url(#filter0_n_0_14)">
+<path id="Vector" d="M53.125 5.3125H31.875C30.466 5.3125 29.1148 5.87221 28.1185 6.86849C27.1222 7.86478 26.5625 9.21604 26.5625 10.625V79.0234C26.5625 79.1996 26.6325 79.3685 26.757 79.493C26.8815 79.6175 27.0504 79.6875 27.2266 79.6875H57.7734C57.9496 79.6875 58.1185 79.6175 58.243 79.493C58.3675 79.3685 58.4375 79.1996 58.4375 79.0234V10.625C58.4375 9.21604 57.8778 7.86478 56.8815 6.86849C55.8852 5.87221 54.534 5.3125 53.125 5.3125ZM77.0312 31.875H65.0781C64.7259 31.875 64.3881 32.0149 64.139 32.264C63.8899 32.5131 63.75 32.8509 63.75 33.2031V78.3594C63.75 78.7116 63.8899 79.0494 64.139 79.2985C64.3881 79.5476 64.7259 79.6875 65.0781 79.6875H78.3594C79.4161 79.6875 80.4295 79.2677 81.1768 78.5205C81.924 77.7733 82.3438 76.7598 82.3438 75.7031V37.1875C82.3438 35.7785 81.784 34.4273 80.7878 33.431C79.7915 32.4347 78.4402 31.875 77.0312 31.875ZM7.96875 21.25C6.55979 21.25 5.20853 21.8097 4.21225 22.806C3.21596 23.8023 2.65625 25.1535 2.65625 26.5625V75.7031C2.65625 76.7598 3.07603 77.7733 3.82325 78.5205C4.57046 79.2677 5.5839 79.6875 6.64062 79.6875H19.9219C20.2741 79.6875 20.6119 79.5476 20.861 79.2985C21.1101 79.0494 21.25 78.7116 21.25 78.3594V22.5781C21.25 22.2259 21.1101 21.8881 20.861 21.639C20.6119 21.3899 20.2741 21.25 19.9219 21.25H7.96875Z" fill="#B57000"/>
+</g>
+<defs>
+<filter id="filter0_n_0_14" x="0" y="0" width="85" height="85" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="2 2" stitchTiles="stitch" numOctaves="3" result="noise" seed="8580" />
+<feComponentTransfer in="noise" result="coloredNoise1">
+<feFuncR type="linear" slope="2" intercept="-0.5" />
+<feFuncG type="linear" slope="2" intercept="-0.5" />
+<feFuncB type="linear" slope="2" intercept="-0.5" />
+<feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feComponentTransfer in="noise1Clipped" result="color1">
+<feFuncA type="table" tableValues="0 0.25" />
+</feComponentTransfer>
+<feMerge result="effect1_noise_0_14">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+</defs>
+</svg>
