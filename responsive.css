@@ -1,0 +1,100 @@
+@font-face {
+  font-family: "Tektur";
+  src: url("tektur-vi.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: "Tektur";
+  src: url("tektur-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "TikTok Sans";
+  src: url("tiktok-vi.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: "TikTok Sans";
+  src: url("tiktok-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color: #101d2d;
+  background: #06172b;
+  font-family: "TikTok Sans", system-ui, sans-serif;
+  line-height: 1.65;
+  --navy: #06172b;
+  --gold: #ffc729;
+  --red: #b62231;
+}
+* { box-sizing: border-box; }
+body, h1, h2, h3, figure, dd { margin: 0; }
+img { display: block; width: 100%; height: auto; border-radius: 12px; }
+h1, h2, h3, .stats strong { font-family: Tektur, system-ui, sans-serif; line-height: 1.08; }
+h2 { font-size: clamp(1.9rem, 5vw, 3.7rem); margin-bottom: 1.1em; }
+h2 span { color: var(--red); }
+.wrap { width: min(100% - 2rem, 73rem); margin-inline: auto; }
+.hero, .finale {
+  color: white;
+  background: linear-gradient(180deg, rgb(6 15 31 / 15%), #06172b 96%),
+    url("img20533056291.png") center center / cover;
+  display: grid;
+  align-items: end;
+  min-height: min(47rem, 90svh);
+  padding-block: 3rem;
+}
+.hero h1 { text-transform: uppercase; font-size: clamp(1.75rem, 8vw, 7rem); color: var(--gold); }
+.hero h1 span { display: block; }
+.subtitle { font-size: clamp(1.1rem, 3vw, 1.8rem); font-weight: 800; text-transform: uppercase; }
+.chapter { padding-block: clamp(2.75rem, 7vw, 6rem); background: #fff url("contour-light.png") center top / 1980px auto repeat-y; }
+.dark { color: #fff; background: var(--navy) url("contour-navy.png") center top / 1980px auto repeat-y; }
+.dark h2 span, .finale h2 { color: var(--gold); }
+.feature, .pair, .card-grid, .comeback, .stats { display: grid; gap: clamp(.85rem, 2.8vw, 2rem); }
+.feature, .comeback { align-items: center; }
+.pair, .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.feature + .pair, .feature + .card-grid, .comeback + .stats { margin-top: 2rem; }
+.comeback > img { height: 100%; max-height: 47rem; object-fit: cover; object-position: center top; }
+.comeback-copy { grid-row: 1; grid-column: 1 / -1; }
+.stats { margin-block: 0 1.75rem; }
+.stats > div { display: flex; flex-direction: column-reverse; justify-content: center; text-align: center; padding: 1rem .5rem; border: 1px solid #c5cbd3; background: rgb(255 255 255 / 92%); border-radius: 12px; }
+.stats dd { display: flex; justify-content: center; align-items: center; gap: .5rem; }
+.stats img { width: 1.65rem; border-radius: 0; }
+.stats strong { color: var(--navy); font-size: clamp(1.75rem, 5vw, 3rem); }
+.milestones { padding-inline-start: 1.5rem; margin-bottom: 2rem; }
+.milestones li { padding: .45rem .25rem; border-bottom: 1px solid rgb(255 255 255 / 22%); }
+figcaption { padding-block: .7rem; }
+figcaption p { margin-block: .5rem 0; }
+.memory-strip { display: grid; grid-auto-flow: column; grid-auto-columns: min(83%, 24rem); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; }
+.memory-strip figure { scroll-snap-align: start; }
+.memory-strip img { aspect-ratio: 4 / 3; object-fit: cover; }
+blockquote { margin: 1.5rem 0; padding-inline-start: 1rem; border-inline-start: 3px solid var(--gold); font-size: clamp(1.05rem, 2.25vw, 1.55rem); max-width: 58ch; }
+.finale { background-image: linear-gradient(180deg, #06172b 4%, rgb(6 15 31 / 70%) 52%, rgb(6 15 31 / 15%)), url("imgRedBullTbt20231.png"); align-items: start; }
+.finale p { max-width: 58ch; }
+footer { padding: 1rem; text-align: center; }
+footer a { color: var(--gold); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+@media (min-width: 700px) {
+  .feature, .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 960px) {
+  .comeback { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); }
+  .comeback-copy { grid-area: auto; }
+  .stats { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+}
+
