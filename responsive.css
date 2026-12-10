@@ -83,6 +83,52 @@ figcaption p { margin-block: .5rem 0; }
 .memory-strip { display: grid; grid-auto-flow: column; grid-auto-columns: min(83%, 24rem); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; }
 .memory-strip figure { scroll-snap-align: start; }
 .memory-strip img { aspect-ratio: 4 / 3; object-fit: cover; }
+.mobile-journey-car {
+  position: relative;
+  isolation: isolate;
+  margin-block: 1.25rem;
+}
+.mobile-journey-car::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 15% 0;
+  background: linear-gradient(#ae1c28 0 33.33%, #fff 33.33% 66.66%, #21468b 66.66%);
+  mask-image: linear-gradient(90deg, #000 55%, transparent);
+}
+.mobile-journey-car img { transform: scaleX(-1); }
+.mobile-story { margin-block: 2.5rem; }
+.mobile-story > img { aspect-ratio: 1.7; object-fit: cover; }
+.mobile-story > p { margin-block: 1.35rem; }
+.story-pair { align-items: start; }
+.story-pair img { aspect-ratio: 4 / 3; object-fit: cover; }
+.story-pair img:nth-child(2) { margin-top: 1.25rem; }
+.mobile-years strong { display: inline-block; font: 800 1.75rem Tektur, sans-serif; }
+.mobile-wheel { position: relative; overflow: hidden; isolation: isolate; }
+.mobile-wheel-cards { grid-auto-columns: 100%; text-align: center; }
+.mobile-wheel-cards img { width: min(62%, 20rem); aspect-ratio: 0.72; margin-inline: auto; }
+.mobile-wheel-cards strong { display: block; font: 800 clamp(3rem, 13vw, 6rem)/1 Tektur, sans-serif; }
+.mobile-wheel-cards figcaption { font-family: Tektur, sans-serif; font-weight: 700; }
+.mobile-wheel-tire { height: clamp(3rem, 13vw, 6.5rem); overflow: hidden; }
+.mobile-wheel-tire img {
+  width: min(60%, 18rem);
+  margin-inline: auto;
+  rotate: var(--mobile-wheel-angle, 0deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-reveal-pending { opacity: 0; }
+  .mobile-reveal-ready { animation: mobile-reveal 450ms ease-out both; }
+  .story-pair.mobile-reveal-ready { animation: mobile-side-reveal 650ms ease-out both; }
+  .mobile-wheel-tire img { transition: rotate 100ms ease-out; }
+}
+@keyframes mobile-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes mobile-side-reveal {
+  from { opacity: 0.35; translate: 0 1.25rem; }
+  to { opacity: 1; translate: 0 0; }
+}
 blockquote { margin: 1.5rem 0; padding-inline-start: 1rem; border-inline-start: 3px solid var(--gold); font-size: clamp(1.05rem, 2.25vw, 1.55rem); max-width: 58ch; }
 .finale { background-image: linear-gradient(180deg, #06172b 4%, rgb(6 15 31 / 70%) 52%, rgb(6 15 31 / 15%)), url("imgRedBullTbt20231.png"); align-items: start; }
 .finale p { max-width: 58ch; }
