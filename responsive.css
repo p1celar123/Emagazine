@@ -39,7 +39,7 @@
   background: #06172b;
   font-family: "TikTok Sans", system-ui, sans-serif;
   line-height: 1.65;
-  --navy: #06172b;
+  --navy: #0d2843;
   --gold: #ffc729;
   --red: #b62231;
 }
@@ -62,8 +62,8 @@ h2 span { color: var(--red); }
 .hero h1 { text-transform: uppercase; font-size: clamp(1.75rem, 8vw, 7rem); color: var(--gold); }
 .hero h1 span { display: block; }
 .subtitle { font-size: clamp(1.1rem, 3vw, 1.8rem); font-weight: 800; text-transform: uppercase; }
-.chapter { padding-block: clamp(2.75rem, 7vw, 6rem); background: #fff url("contour-light.png") center top / 1980px auto repeat-y; }
-.dark { color: #fff; background: var(--navy) url("contour-navy.png") center top / 1980px auto repeat-y; }
+.chapter { padding-block: clamp(2.75rem, 7vw, 6rem); background: #fff url("nantrang01.png") center top / 1980px auto repeat-y; }
+.dark { color: #fff; background: var(--navy) url("nenxanh01.png") center top / 1980px auto repeat-y; }
 .dark h2 span, .finale h2 { color: var(--gold); }
 .feature, .pair, .card-grid, .comeback, .stats { display: grid; gap: clamp(.85rem, 2.8vw, 2rem); }
 .feature, .comeback { align-items: center; }

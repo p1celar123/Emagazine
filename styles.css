@@ -65,7 +65,7 @@
 
 body {
   margin: 0;
-  background: #00162b;
+  background: #0d2843;
 }
 
 p {
@@ -95,7 +95,7 @@ p {
   height: var(--cover-height);
   overflow: clip;
   isolation: isolate;
-  background: #00162b;
+  background: #0d2843;
   --photo-top: -30%;
   --name-top: -19%;
   --caption-offset: 0%;
@@ -142,7 +142,7 @@ p {
   position: absolute;
   inset: 55% 0 0;
   opacity: var(--shade-opacity);
-  background: linear-gradient(transparent, #00162b);
+  background: linear-gradient(transparent, #0d2843);
 }
 
 .cover-caption {
@@ -173,7 +173,7 @@ p {
 .journey {
   container-type: inline-size;
   --journey-height: min(100svh, max(56svh, 61cqw));
-  background: #00162b;
+  background: #0d2843;
 }
 
 .journey::after {
@@ -278,6 +278,29 @@ p {
 }
 
 .magazine {
+  --karting-summary-extension: 560px;
+  --story-gap: 135px;
+  --childhood-copy-top: calc(2845px + 545px + var(--story-gap));
+  --karting-photo-top: calc(var(--childhood-copy-top) + var(--childhood-copy-height, 341px) + var(--story-gap));
+  --karting-copy-top: calc(var(--karting-photo-top) + 707px + var(--story-gap));
+  --karting-timeline-top: calc(var(--karting-copy-top) + var(--karting-copy-height, 310px) + var(--story-gap));
+  --early-story-extension: calc(var(--karting-timeline-top) - 5030px);
+  --f3-section-gap: 120px;
+  --f3-copy-shift: calc(var(--story-gap) - 60px + var(--f3-section-gap));
+  --toro-rosso-top: calc(8544px + var(--f3-copy-shift) + var(--story-gap));
+  --toro-rosso-copy-top: calc(var(--toro-rosso-top) + 545px + var(--story-gap));
+  --red-bull-2016-hero-height: 545px;
+  --red-bull-2016-top: calc(var(--toro-rosso-copy-top) + var(--toro-rosso-copy-height, 375px) + var(--story-gap));
+  --f3-layout-extension: calc(var(--red-bull-2016-top) - 8625px);
+  --championship-2021-band-top: calc(10542px + var(--f3-layout-extension));
+  --championship-gallery-gap: calc(10725px + 545px + var(--story-gap) + var(--championship-copy-height, 343px) + var(--story-gap) - 11717px);
+  --gallery-offset: calc(var(--championship-gallery-gap) + var(--gallery-scroll-distance, 0px));
+  --comeback-2025-copy-top: calc(131px + 545px + var(--story-gap));
+  --comeback-2026-top: calc(12749px + var(--comeback-2025-copy-top) + var(--comeback-2025-copy-height, 281px) + var(--story-gap));
+  --comeback-extension: calc(1850px + var(--comeback-2026-top) - 14247px);
+  --career-stage-height: 850px;
+  --career-runway: 0px;
+  --career-extension: max(0px, calc(var(--career-stage-height) + var(--career-runway) - 900px));
   margin-top: -2600px;
   overflow: clip;
   zoom: var(--preview-scale, 1);
@@ -296,8 +319,101 @@ p {
 .magazine.has-timeline-motion {
   --timeline-stage-height: max(1018px, calc(100dvh / var(--preview-scale, 1)));
   --timeline-extra-height: calc(var(--timeline-stage-height) - 1018px);
-  --timeline-scroll-distance: 1450px;
-  --timeline-runway: calc(var(--timeline-scroll-distance) + var(--timeline-extra-height));
+  --timeline-runway: calc(1800px + var(--timeline-extra-height));
+}
+
+.chapter-one-title {
+  position: absolute;
+  inset: 2688px 120px auto;
+  margin: 0;
+  color: #fff;
+  text-align: center;
+  font: 750 64px/1.15 Tektur, Arial, sans-serif;
+}
+
+.chapter-one-dots,
+.f3-title-dots,
+.championship-title-dots {
+  position: absolute;
+  inset: 2650px 0 auto;
+  width: 100%;
+  height: 150px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.chapter-one-dots,
+.championship-title-dots {
+  transform: scaleX(-1);
+}
+
+.f3-title-dots {
+  top: calc(6937px + var(--f3-section-gap));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .magazine.has-childhood-motion .chapter-one-title {
+    clip-path: inset(0 var(--childhood-title-clip, 100%) 0 0);
+  }
+
+  .magazine.has-childhood-motion .f3-layout-title {
+    clip-path: inset(0 0 0 var(--f3-title-clip, 100%));
+  }
+
+  .magazine.has-childhood-motion .championship-2021-title {
+    clip-path: inset(0 var(--championship-title-clip, 100%) 0 0);
+  }
+}
+
+[data-node-id="293:593"],
+[data-node-id="293:574"],
+[data-node-id="293:595"],
+[data-node-id="293:578"],
+.chapter-one-title {
+  z-index: 1;
+}
+
+:is([data-node-id="293:565"], [data-node-id="293:594"], [data-node-id="293:595"]) > img {
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+[data-node-id="293:565"] {
+  z-index: 2;
+}
+
+[data-node-id="293:565"] > img {
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-node-id="293:573"], [data-node-id="293:590"]) > img {
+    translate: 0 var(--childhood-photo-lift, 0px);
+    opacity: var(--childhood-photo-opacity, 1);
+  }
+
+  [data-node-id="293:573"] > img {
+    translate: 0 max(var(--childhood-photo-lift, 0px), var(--portrait-lift-limit, -620px));
+  }
+
+  :is([data-node-id="293:565"], [data-node-id="293:594"]) > img {
+    translate: 0 var(--karting-photo-lift, 0px);
+    opacity: var(--karting-photo-opacity, 1);
+  }
+
+  [data-node-id="293:593"] > img {
+    opacity: calc(var(--childhood-photo-main-opacity, 1) * var(--childhood-first-photo-fade, 1));
+  }
+
+  [data-node-id="293:595"] > img {
+    opacity: calc(var(--childhood-second-photo-reveal, 0) * min(var(--childhood-photo-main-opacity, 1), var(--karting-photo-main-opacity, 1)));
+  }
+}
+
+[data-node-id="293:682"],
+[data-node-id="293:683"],
+.karting-title-rail {
+  visibility: hidden;
 }
 
 .chapter-title-rail {
@@ -307,27 +423,235 @@ p {
 }
 
 .karting-title-rail {
-  top: 3905px;
+  top: calc(var(--karting-photo-top) + 1px);
   left: calc(50% - 841px);
   height: var(--karting-title-rail-height, auto);
 }
 
-.f3-title-rail {
-  top: 7057px;
-  left: calc(50% + 651px);
-  height: 1343px;
+.f3-layout-title {
+  --childhood-delay: 300ms;
+  position: absolute;
+  inset: calc(6975px + var(--f3-section-gap)) 120px auto;
+  margin: 0;
+  color: #000;
+  text-align: center;
+  font: 750 64px/1.15 Tektur, Arial, sans-serif;
 }
 
-.red-bull-title-rail {
-  top: 8625px;
-  left: calc(50% - 842px);
-  height: 987px;
+.f3-layout-hero {
+  --childhood-delay: 600ms;
+  position: absolute;
+  z-index: 1;
+  top: calc(7150px + var(--f3-section-gap));
+  left: 460px;
+  width: 1000px;
+  height: 580px;
+  object-fit: cover;
+  border-radius: 10px;
 }
 
-.championship-title-rail {
-  top: 10670px;
-  left: calc(50% + 651px);
-  height: 988px;
+@media (prefers-reduced-motion: no-preference) {
+  .f3-layout-hero {
+    filter: opacity(var(--f3-photo-main-opacity, 1));
+  }
+
+  .f3-layout-side > div {
+    translate: 0 var(--f3-photo-lift, 0px);
+    opacity: var(--f3-photo-opacity, 1);
+  }
+}
+
+[data-node-id="293:684"] {
+  visibility: hidden;
+}
+
+.toro-rosso-hero,
+.toro-rosso-copy,
+.toro-rosso-side {
+  position: absolute;
+}
+
+.toro-rosso-hero {
+  top: var(--toro-rosso-top);
+  left: 460px;
+  z-index: 1;
+  width: 1000px;
+  height: 545px;
+  border-radius: 15px;
+  box-shadow: 0 4px 4px rgb(0 0 0 / 30%);
+}
+
+.toro-rosso-copy {
+  top: var(--toro-rosso-copy-top);
+  left: 641px;
+  width: 680px;
+  margin: 0;
+  color: #000;
+  font: 400 24px/1.3 'TikTok Sans', Arial, sans-serif;
+  text-align: justify;
+}
+
+.toro-rosso-side {
+  width: 457px;
+  object-fit: cover;
+}
+
+.toro-rosso-track {
+  top: calc(var(--toro-rosso-copy-top) - 5px);
+  left: 126px;
+  height: 457px;
+}
+
+.toro-rosso-portrait {
+  top: calc(var(--toro-rosso-copy-top) - 216px);
+  left: 1364px;
+  height: 305px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toro-rosso-hero {
+    filter: opacity(var(--toro-rosso-photo-main-opacity, 1));
+  }
+
+  .toro-rosso-side {
+    translate: 0 var(--toro-rosso-photo-lift, 0px);
+    filter: opacity(var(--toro-rosso-photo-opacity, 1));
+  }
+}
+
+[data-node-id="293:685"] > img {
+  visibility: hidden;
+}
+
+.red-bull-2016-hero,
+.red-bull-2016-copy,
+.red-bull-2016-side {
+  position: absolute;
+}
+
+.red-bull-2016-hero,
+.red-bull-2016-side {
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 4px 4px rgb(0 0 0 / 25%);
+}
+
+.red-bull-2016-hero {
+  top: var(--red-bull-2016-top);
+  left: 460px;
+  z-index: 1;
+  width: 1000px;
+  height: var(--red-bull-2016-hero-height);
+}
+
+.red-bull-2016-trophy {
+  top: calc(var(--red-bull-2016-top) + 480px);
+  left: 124px;
+  width: 457px;
+  height: 359px;
+}
+
+.red-bull-2016-portrait {
+  top: calc(var(--red-bull-2016-top) + 754px);
+  left: 1437px;
+  width: 338px;
+  height: 459px;
+}
+
+.red-bull-2016-copy {
+  top: calc(var(--red-bull-2016-top) + var(--red-bull-2016-hero-height) + var(--story-gap));
+  left: 646px;
+  width: 675px;
+  margin: 0;
+  color: #000;
+  font: 400 24px/1.3 'TikTok Sans', Arial, sans-serif;
+  text-align: justify;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .red-bull-2016-hero {
+    filter: opacity(calc(var(--red-bull-2016-photo-entrance, 0) * var(--red-bull-2016-photo-main-opacity, 1)));
+  }
+
+  .red-bull-2016-side {
+    translate: 0 var(--red-bull-2016-photo-lift, 0px);
+    filter: opacity(var(--red-bull-2016-photo-opacity, 1));
+  }
+}
+
+.championship-title-dots,
+[data-node-id="293:686"] {
+  top: var(--championship-2021-band-top);
+}
+
+.championship-2021-title {
+  position: absolute;
+  inset: calc(var(--championship-2021-band-top) + 38px) 120px auto;
+  margin: 0;
+  color: #000;
+  text-align: center;
+  font: 750 64px/1.15 Tektur, Arial, sans-serif;
+}
+
+[data-node-id="293:686"] > img {
+  visibility: hidden;
+}
+
+.championship-2021-hero,
+.championship-2021-copy,
+.championship-2021-side {
+  --championship-2021-top: calc(var(--championship-2021-band-top) + 183px);
+  position: absolute;
+}
+
+.championship-2021-hero,
+.championship-2021-side {
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 4px 4px rgb(0 0 0 / 25%);
+}
+
+.championship-2021-hero {
+  top: var(--championship-2021-top);
+  left: 460px;
+  z-index: 1;
+  width: 1000px;
+  height: 545px;
+}
+
+.championship-2021-family {
+  top: calc(var(--championship-2021-top) + 300px + var(--story-gap));
+  left: 128px;
+  width: 457px;
+  height: 359px;
+}
+
+.championship-2021-celebration {
+  top: calc(var(--championship-2021-top) + 405px + var(--story-gap));
+  left: 1370px;
+  width: 402px;
+  height: 548px;
+}
+
+.championship-2021-copy {
+  top: calc(var(--championship-2021-top) + 545px + var(--story-gap));
+  left: 638px;
+  width: 680px;
+  margin: 0;
+  color: #000;
+  font: 400 24px/1.3 'TikTok Sans', Arial, sans-serif;
+  text-align: justify;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .championship-2021-hero {
+    filter: opacity(calc(var(--championship-2021-photo-entrance, 0) * var(--championship-2021-photo-main-opacity, 1)));
+  }
+
+  .championship-2021-side {
+    translate: 0 var(--championship-2021-photo-lift, 0px);
+    filter: opacity(var(--championship-2021-photo-opacity, 1));
+  }
 }
 
 .chapter-sticky-title,
@@ -339,7 +663,7 @@ p {
 .kart-timeline {
   position: absolute;
   z-index: 1;
-  top: 5030px;
+  top: var(--karting-timeline-top);
   width: 100%;
   height: calc(1018px + var(--timeline-runway, 0px));
   overflow: clip;
@@ -357,20 +681,20 @@ p {
 .contour-background--navy,
 .timeline-stage::before,
 .article-after-timeline::before {
-  background-color: #00162b;
-  background-image: url("contour-navy.png");
+  background-color: #0d2843;
+  background-image: url("nenxanh01.png");
 }
 
 .contour-background--light {
   position: absolute;
-  top: 6700px;
+  top: calc(6700px + var(--f3-section-gap));
   left: 0;
   width: 100%;
   height: 17216px;
   /* Match the navy texture position beneath the fade. */
-  --contour-offset: calc(-4100px - var(--timeline-extra-height, 0px));
+  --contour-offset: calc(-4100px - var(--timeline-extra-height, 0px) - var(--karting-summary-extension) - var(--f3-section-gap));
   background-color: #fff;
-  background-image: url("contour-light.png");
+  background-image: url("nantrang01.png");
   mask-image: linear-gradient(
     to bottom,
     transparent,
@@ -398,140 +722,103 @@ p {
   --contour-offset: -2430px;
 }
 
-.timeline-road {
-  position: absolute;
-  left: 498px;
-  top: 66px;
-  height: 738px;
-  border-left: 5px dashed #fff;
-  translate: -50% 0;
-}
-
-.timeline-car,
-.timeline-flag {
-  position: absolute;
-  left: 498px;
-  translate: -50% -50%;
-}
-
 .timeline-car {
-  z-index: 3;
-  top: calc(66px + var(--car-travel, 0px));
-  width: 81px;
-  height: 81px;
-}
-
-.timeline-flag {
-  top: 883px;
-  width: 65px;
+  position: absolute;
+  left: 200px;
+  top: 88px;
+  width: 204px;
+  height: 204px;
+  margin-top: -61px;
+  object-fit: contain;
+  translate: 0 var(--timeline-kart-travel, 0px);
 }
 
 .timeline-years {
   position: absolute;
-  z-index: 2;
-  top: 107px;
-  left: 553px;
-  width: 950px;
+  top: 88px;
+  left: 440px;
+  width: 165px;
   margin: 0;
   padding: 0;
   list-style: none;
-  font: italic 600 24px / 31px "TikTok Sans", Arial, sans-serif;
+  text-align: center;
+  font: 500 32px/1 "Tektur", Arial, sans-serif;
 }
 
 .timeline-years li {
-  position: relative;
-  display: flex;
-  align-items: center;
-  height: 82px;
+  display: grid;
+  place-items: center;
+  height: 77px;
 }
 
-.timeline-years li::before {
-  position: absolute;
-  left: -55px;
-  top: 50%;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: #fff;
-  translate: -50% -50%;
-  content: "";
+.timeline-years span {
+  opacity: 0.7;
 }
 
-.timeline-photos {
-  position: absolute;
-  inset: 20px 107px auto auto;
-  height: 933px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 78px;
-  width: 520px;
+.timeline-years [aria-current="step"] {
+  font-size: 46px;
+  font-weight: 800;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .timeline-car { transition: translate 280ms ease-out; }
 }
 
 .timeline-photo {
-  position: relative;
-  flex: none;
-  width: 270px;
-  aspect-ratio: 520 / 344;
+  position: absolute;
+  top: 145px;
+  left: 720px;
+  width: 1000px;
   margin: 0;
-  opacity: 0.4;
-  transition: width 280ms ease-out, opacity 280ms ease-out;
+  text-align: center;
 }
 
 .timeline-photo img {
-  position: absolute;
-  inset: 0;
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  mask-image: linear-gradient(to right, transparent, #000 33%);
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
 }
 
-.timeline-photo.is-active {
-  width: 520px;
-  opacity: 1;
+.timeline-photo figcaption {
+  margin-top: 14px;
+  font: italic 600 24px/1.3 "TikTok Sans", Arial, sans-serif;
 }
 
 .article-after-timeline {
   position: absolute;
-  top: var(--timeline-runway, 0px);
+  top: calc(var(--timeline-runway, 0px) + var(--karting-summary-extension) + var(--early-story-extension));
   width: 100%;
-  height: calc(16159px + var(--gallery-offset, 0px));
+  height: calc(16159px + var(--f3-layout-extension) + var(--gallery-offset, 0px) + var(--comeback-extension) + var(--career-extension));
 }
 
 .article-after-timeline::before {
   content: "";
   position: absolute;
   /* Continue the pinned texture, including any viewport-driven extension. */
-  top: 6047px;
+  top: calc(6047px - var(--karting-summary-extension));
   left: 0;
   width: 100%;
-  height: 13611px;
+  height: calc(13611px + var(--karting-summary-extension) + var(--career-extension));
   --contour-offset: calc(-3447px - var(--timeline-extra-height, 0px));
 }
 
-.has-timeline-motion :is(.timeline-car, .timeline-road, .timeline-flag, .timeline-years li, .timeline-photos) {
+.has-timeline-motion :is(.timeline-car, .timeline-years li, .timeline-photo) {
   opacity: 0;
 }
 
 .timeline-stage.is-entering .timeline-car {
-  animation: timeline-fade 240ms ease-out both;
-}
-
-.timeline-stage.is-entering :is(.timeline-road, .timeline-flag) {
-  animation: timeline-fade 250ms ease-out 240ms both;
+  animation: timeline-fade 300ms ease-out both;
 }
 
 .timeline-stage.is-entering .timeline-years li {
-  animation: timeline-enter 300ms ease-out calc(400ms + 100ms * var(--year-index)) both;
+  animation: timeline-fade 300ms ease-out calc(300ms + 100ms * var(--year-index)) both;
 }
 
-.timeline-stage.is-entering .timeline-photos {
-  animation: timeline-enter 300ms ease-out 1200ms both;
+.timeline-stage.is-entering .timeline-photo {
+  animation: timeline-fade 420ms ease-out 1400ms both;
 }
-
 @keyframes timeline-fade {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -544,7 +831,7 @@ p {
 
 .seasons-scene {
   position: absolute;
-  top: 9701px;
+  top: calc(9701px + var(--f3-layout-extension));
   width: 100%;
   height: 840px;
   isolation: isolate;
@@ -664,15 +951,15 @@ p {
   --gallery-stage-height: max(1032px, calc(100dvh / var(--preview-scale, 1)));
   /* Allow one screen-width of extra horizontal travel at the original scroll rate. */
   --gallery-entrance-scroll: max(0px, calc(1725px - 50dvh / var(--preview-scale, 1)));
-  --gallery-offset: calc(2300px + var(--gallery-entrance-scroll) + var(--gallery-stage-height) - 1032px);
+  --gallery-scroll-distance: calc(2300px + var(--gallery-entrance-scroll) + var(--gallery-stage-height) - 1032px);
 }
 
 .championship-gallery {
   position: absolute;
   z-index: 1;
-  top: 11717px;
+  top: calc(11717px + var(--f3-layout-extension) + var(--championship-gallery-gap));
   width: 100%;
-  height: calc(1032px + var(--gallery-offset, 0px));
+  height: calc(1032px + var(--gallery-scroll-distance, 0px));
   overflow: clip;
 }
 
@@ -683,7 +970,7 @@ p {
   align-items: center;
   height: var(--gallery-stage-height, 1032px);
   overflow-x: auto;
-  background: #00162b url("contour-gallery-navy.png") var(--gallery-background-progress, 0%) center / cover no-repeat;
+  background: #0d2843 url("nenxanh01.png") var(--gallery-background-progress, 0%) center / 110% auto repeat-y;
   color: #fff;
 }
 
@@ -705,7 +992,7 @@ p {
   left: var(--memory-x);
   width: var(--memory-width);
   margin: 0;
-  text-shadow: 0 1px 4px #00162b, 0 0 6px #00162b;
+  text-shadow: 0 1px 4px #0d2843, 0 0 6px #0d2843;
 }
 
 .championship-memory > img {
@@ -737,24 +1024,230 @@ p {
   object-fit: contain;
 }
 
-.comeback-photo,
-.comeback-copy {
-  height: 810px;
-}
-
-.comeback-copy {
+.comeback-2025,
+.comeback-2026 {
   position: absolute;
-  top: calc(12998px + var(--gallery-offset, 0px));
-  left: 642px;
-  width: 635px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 34px;
+  inset: calc(12749px + var(--f3-layout-extension) + var(--gallery-offset, 0px)) 0 auto;
+  height: 1450px;
 }
 
-.career-flag-band {
-  filter: blur(12px);
+.comeback-2025 img,
+.comeback-2026 img {
+  position: absolute;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.comeback-2025-hero {
+  top: 131px;
+  left: 460px;
+  width: 1000px;
+  height: 545px;
+}
+
+.comeback-2025-qatar {
+  top: calc(var(--comeback-2025-copy-top) - 115px);
+  left: 129px;
+  width: 457px;
+  height: 359px;
+}
+
+.comeback-2025-abu-dhabi {
+  top: calc(var(--comeback-2025-copy-top) - 10px);
+  left: 1370px;
+  width: 402px;
+  height: 548px;
+}
+
+.comeback-2025-copy,
+.comeback-2026-copy {
+  position: absolute;
+  left: 638px;
+  width: 680px;
+  margin: 0;
+  font: 400 24px/1.3 'TikTok Sans', Arial, sans-serif;
+  text-align: justify;
+}
+
+.comeback-2025-copy {
+  top: var(--comeback-2025-copy-top);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .comeback-2025-hero {
+    filter: opacity(calc(var(--comeback-2025-photo-entrance, 0) * var(--comeback-2025-photo-main-opacity, 1)));
+  }
+
+  .comeback-2025 :is(.comeback-2025-qatar, .comeback-2025-abu-dhabi) {
+    translate: 0 var(--comeback-2025-photo-lift, 0px);
+    filter: opacity(var(--comeback-2025-photo-opacity, 1));
+  }
+}
+
+.comeback-2026 {
+  top: calc(var(--comeback-2026-top) + var(--f3-layout-extension) + var(--gallery-offset, 0px));
+}
+
+.comeback-2026-hero {
+  top: 0;
+  left: 460px;
+  z-index: 1;
+  width: 1000px;
+  height: 545px;
+}
+
+.comeback-2026-left {
+  top: calc(595px + var(--story-gap));
+  left: 156px;
+  width: 402px;
+  height: 548px;
+}
+
+.comeback-2026-right {
+  top: calc(428px + var(--story-gap));
+  left: 1370px;
+  width: 457px;
+  height: 359px;
+}
+
+.comeback-2026-copy {
+  top: calc(545px + var(--story-gap));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .comeback-2026-hero {
+    filter: opacity(calc(var(--comeback-2026-photo-entrance, 0) * var(--comeback-2026-photo-main-opacity, 1)));
+  }
+
+  .comeback-2026-side {
+    translate: 0 var(--comeback-2026-photo-lift, 0px);
+    filter: opacity(var(--comeback-2026-photo-opacity, 1));
+  }
+}
+
+[data-node-id="293:687"] > img {
+  visibility: hidden;
+}
+
+.career-wheel-scene {
+  --career-scene-top: calc(13704px + var(--f3-layout-extension) + var(--gallery-offset, 0px) + var(--comeback-extension));
+  position: absolute;
+  inset: var(--career-scene-top) 0 auto;
+  height: calc(var(--career-stage-height) + var(--career-runway));
+  color: #111;
+}
+
+.career-wheel-stage {
+  height: var(--career-stage-height);
+}
+
+.career-wheel {
+  display: grid;
+  grid-template-columns: repeat(4, 210px);
+  justify-content: center;
+  gap: 48px;
+}
+
+.career-wheel-tire {
+  width: 360px;
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+.career-wheel-card {
+  margin: 0;
+  text-align: center;
+}
+
+.career-wheel-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 0.72;
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.career-wheel-card figcaption {
+  margin-top: 8px;
+  font: 700 21px/1.15 Tektur, Arial, sans-serif;
+}
+
+.career-wheel-card strong {
+  display: block;
+  font-size: 56px;
+  font-weight: 800;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .magazine.has-career-wheel-motion {
+    --career-stage-height: calc(100dvh / var(--preview-scale, 1));
+    --career-runway: 1600px;
+    --career-extension: calc(var(--career-stage-height) + var(--career-runway) - 1370px);
+    --finale-gradient-clear: 36%;
+  }
+
+  .has-career-wheel-motion .career-wheel-stage {
+    position: sticky;
+    top: 0;
+    container-type: size;
+    overflow: clip;
+    background: #fff url("nantrang01.png") center
+      calc(-4100px - var(--timeline-extra-height, 0px) - var(--karting-summary-extension) + 6700px - var(--career-scene-top))
+      / 1980px auto repeat-y;
+  }
+
+  .has-career-wheel-motion .career-wheel {
+    --career-tire-size: min(64cqw, 54cqh);
+    --career-card-width: min(65cqw, 43cqh);
+    --career-card-lift: 4cqh;
+    --career-orbit-radius: clamp(48cqh, 52cqw, 105cqh);
+    --career-pivot-top: calc(5cqh + var(--career-orbit-radius) + var(--career-card-width) / 1.44 + var(--career-card-lift));
+    position: absolute;
+    left: 50%;
+    top: var(--career-pivot-top);
+    width: 0;
+    height: 0;
+    display: block;
+  }
+
+  .has-career-wheel-motion .career-wheel-tire {
+    display: block;
+    width: var(--career-tire-size);
+    height: var(--career-tire-size);
+    max-width: none;
+    position: absolute;
+    top: calc(106cqh - var(--career-pivot-top) - var(--career-tire-size) / 2);
+    left: calc(var(--career-tire-size) / -2);
+    translate: 0 calc(-35cqh * var(--wheel-entry-lift, 0));
+    rotate: var(--wheel-angle, 0deg);
+    opacity: var(--wheel-opacity, 0);
+  }
+
+  .has-career-wheel-motion .career-wheel-card {
+    position: absolute;
+    inset: 0 auto auto 0;
+    z-index: 1;
+    width: var(--career-card-width);
+    transform-origin: 0 0;
+    transform: rotate(calc(var(--wheel-angle, 0deg) + var(--card-angle))) translateY(calc(-1 * (var(--career-orbit-radius) + var(--card-lift, 0) * var(--career-card-lift)))) translate(-50%, -50%);
+    opacity: var(--card-opacity, 0);
+  }
+
+  .has-career-wheel-motion .career-wheel-card figcaption {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    translate: -50% 0;
+    width: max-content;
+    opacity: var(--card-detail, 0);
+    margin-top: 1cqh;
+    font-size: min(6cqw, 2.8cqh);
+  }
+
+  .has-career-wheel-motion .career-wheel-card strong {
+    font-size: min(24cqw, 13cqh);
+    line-height: 1;
+  }
 }
 
 .childhood-reveal--right { --childhood-x: 100%; }
@@ -776,34 +1269,14 @@ p {
   .magazine.has-childhood-motion.is-f3-visible [data-f3-step="entry"],
   .magazine.has-childhood-motion.is-f3-counted [data-f3-step="details"],
   .magazine.has-childhood-motion.is-f3-counting [data-f3-step="story"],
-  .magazine.has-childhood-motion.is-career-visible [data-career-step="entry"],
-  .magazine.has-childhood-motion.is-career-counted [data-career-step="label"] {
-    animation: childhood-reveal 500ms cubic-bezier(0.22, 1, 0.36, 1) var(--childhood-delay) both;
+  .magazine.has-childhood-motion.is-toro-rosso-visible [data-f3-step="toro-rosso"] {
+    animation: childhood-reveal 500ms cubic-bezier(0.22, 1, 0.36, 1) var(--childhood-delay, 0ms) both;
   }
 
-  .magazine.has-childhood-motion.is-f3-counting .f3-counter,
-  .magazine.has-childhood-motion.is-career-counting [data-career-step="counter"] {
+  .magazine.has-childhood-motion.is-f3-counting .f3-counter {
     opacity: 1;
   }
 
-  .magazine.has-childhood-motion.is-career-visible :is(
-    [data-node-id="293:670"],
-    [data-node-id="293:672"],
-    [data-node-id="293:691"],
-    [data-node-id="293:696"]
-  ),
-  .magazine.has-childhood-motion.is-career-counted [data-career-step="label"] {
-    animation:
-      childhood-reveal 500ms cubic-bezier(0.22, 1, 0.36, 1) var(--childhood-delay) both,
-      career-wiggle 550ms ease-in-out calc(var(--childhood-delay) + 350ms);
-  }
-}
-
-@keyframes career-wiggle {
-  0%, 100% { rotate: 0deg; }
-  25% { rotate: -4deg; }
-  50% { rotate: 3deg; }
-  75% { rotate: -1.5deg; }
 }
 
 @keyframes childhood-reveal {
@@ -821,7 +1294,7 @@ p {
 @media (prefers-reduced-motion: reduce) {
   .magazine.has-gallery-motion {
     --gallery-stage-height: 1032px;
-    --gallery-offset: 0px;
+    --gallery-scroll-distance: 0px;
   }
 
   .has-gallery-motion .championship-gallery-stage {
@@ -850,10 +1323,9 @@ p {
 
   .magazine.has-timeline-motion {
     --timeline-stage-height: 1018px;
-    --timeline-scroll-distance: 0px;
   }
 
-  .has-timeline-motion .timeline-stage :is(.timeline-car, .timeline-road, .timeline-flag, .timeline-years li, .timeline-photos) {
+  .has-timeline-motion .timeline-stage :is(.timeline-car, .timeline-years li, .timeline-photo) {
     opacity: 1;
     animation: none;
   }
